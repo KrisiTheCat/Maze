@@ -46,10 +46,14 @@ bool Level::load(const std::string& filename, std::vector<EntityData>& entities)
                 case 'X': tiles[r][c] = std::make_unique<Portal>(); break;
                 case 'P':
                 case 'E':
+                    tiles[r][c] = std::make_unique<Empty>();
+                    entities.push_back({ch, c, r});
+                    break;
                 case 'H':
                 case 'V':
-                    entities.push_back({ch, c, r});
                     tiles[r][c] = std::make_unique<Empty>();
+                    if (tiles[r][c]->getID() == SP_KEY) throw SlimeOnKey(filename); // This check is now redundant but safe
+                    entities.push_back({ch, c, r});
                     break;
                 case '0':  tiles[r][c] = std::make_unique<Empty>();  break;
                 default: throw InvalidCharacter(filename, ch);
@@ -63,29 +67,53 @@ void Level::validate(const std::string& filename) {
     std::ifstream file(filename);
     if (!file.is_open()) throw LevelValidationException("Could not open level file: " + filename);
 
+    std::vector<std::string> grid;
+    std::string line;
+    while (std::getline(file, line)) {
+        if (!line.empty()) {
+            if (line.length() < LEVEL_W) throw InvalidLevelSize(filename);
+            grid.push_back(line.substr(0, LEVEL_W));
+        }
+    }
+
+    if (grid.size() < LEVEL_H) throw InvalidLevelSize(filename);
+
     bool hasPlayer = false;
     bool hasPortal = false;
-    std::string line;
-    int rowCount = 0;
 
-    while (std::getline(file, line)) {
-        if (line.empty()) continue;
-        if (line.length() < LEVEL_W) throw InvalidLevelSize(filename);
-        
-        for (char ch : line) {
+    for (int r = 0; r < LEVEL_H; ++r) {
+        for (int c = 0; c < LEVEL_W; ++c) {
+            char ch = grid[r][c];
             if (ch == 'P') hasPlayer = true;
             if (ch == 'X') hasPortal = true;
             
+            if (ch == 'H') {
+                // Check horizontal path
+                for (int tc = c + 1; tc < LEVEL_W && grid[r][tc] != '1'; ++tc) {
+                    if (grid[r][tc] == 'K') throw SlimeOnKey(filename);
+                }
+                for (int tc = c - 1; tc >= 0 && grid[r][tc] != '1'; --tc) {
+                    if (grid[r][tc] == 'K') throw SlimeOnKey(filename);
+                }
+            }
+            if (ch == 'V') {
+                // Check vertical path
+                for (int tr = r + 1; tr < LEVEL_H && grid[tr][c] != '1'; ++tr) {
+                    if (grid[tr][c] == 'K') throw SlimeOnKey(filename);
+                }
+                for (int tr = r - 1; tr >= 0 && grid[tr][c] != '1'; --tr) {
+                    if (grid[tr][c] == 'K') throw SlimeOnKey(filename);
+                }
+            }
+
             // Check for valid characters
             if (ch != '1' && ch != '0' && ch != 'K' && ch != 'M' && ch != 'X' && 
-                ch != 'P' && ch != 'E' && ch != 'H' && ch != 'V' && ch != '\r') {
+                ch != 'P' && ch != 'E' && ch != 'H' && ch != 'V') {
                 throw InvalidCharacter(filename, ch);
             }
         }
-        rowCount++;
     }
 
-    if (rowCount < LEVEL_H) throw InvalidLevelSize(filename);
     if (!hasPlayer) throw MissingPlayer(filename);
     if (!hasPortal) throw MissingPortal(filename);
 }

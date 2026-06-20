@@ -30,3 +30,9 @@ public:
     explicit InvalidCharacter(const std::string& filename, char ch) 
         : LevelValidationException("Level file '" + filename + "' contains invalid character: '" + std::string(1, ch) + "'.") {}
 };
+
+class SlimeOnKey : public LevelValidationException {
+public:
+    explicit SlimeOnKey(const std::string& filename) 
+        : LevelValidationException("Level file '" + filename + "' has a slime and key on the same tile.") {}
+};

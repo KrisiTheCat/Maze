@@ -6,6 +6,8 @@ set(CMAKE_CXX_STANDARD 23)
 add_executable(untitled
         src/main.cpp
         src/config.h
+        src/World.h
+        src/World.cpp
         src/display/sprites/Pixel.h
         src/display/sprites/Sprite.h
         src/display/sprites/Sprite.cpp
@@ -17,6 +19,8 @@ add_executable(untitled
         src/GameState.cpp
         src/display/Renderer.h
         src/display/Renderer.cpp
+        src/display/LevelSelector.h
+        src/display/LevelSelector.cpp
         src/objects/Object.h
         src/objects/Object.cpp
         src/objects/Empty.h
@@ -44,6 +48,7 @@ add_executable(untitled
         src/objects/interfaces/Pickable.h
         src/GameController.h
         src/exceptions/UnexpectedCommand.h
+        src/exceptions/LevelValidationExceptions.h
         src/display/Logger.cpp
         src/display/Logger.h
         src/display/Header.cpp

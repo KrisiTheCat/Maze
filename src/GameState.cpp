@@ -10,23 +10,7 @@
 #include "objects/Smoke.h"
 #include "objects/Empty.h"
 
-static const char *mazeLayout[LEVEL_H] = {
-    "111111111111111111",
-    "1P0KM10001000000E1",
-    "111101010101111101",
-    "100000010001000001",
-    "101111111111011111",
-    "101000H00000010001",
-    "101011111111110101",
-    "10101000V000010101",
-    "101010111111010101",
-    "100010100M01010101",
-    "111110101101010101",
-    "100000101001010001",
-    "101111101111011111",
-    "1K0000000E000000X1",
-    "111111111111111111"
-};
+using namespace std;
 
 void GameState::win() {
     if (gameOverCallback) gameOverCallback(true);
@@ -39,27 +23,26 @@ void GameState::lose() {
 }
 
 GameState::GameState() : running(true), collectedKeys(0), totalKeys(0) {
-    std::vector<EntityData> entities;
-    level.init(mazeLayout);
+    vector<EntityData> entities;
 }
 
-bool GameState::loadLevel(const std::string &filename) {
-    std::vector<EntityData> entities;
+bool GameState::loadLevel(const string &filename) {
+    vector<EntityData> entities;
     if (level.load(filename, entities)) {
         enemies.clear();
         for (const auto &entity: entities) {
-            if (entity.type == 'P') player = std::make_unique<Player>(entity.x, entity.y);
+            if (entity.type == 'P') player = make_unique<Player>(entity.x, entity.y);
             else if (entity.type == 'E' || entity.type == 'H' || entity.type == 'V') {
-                std::unique_ptr<Enemy> enemy;
-                if (entity.type == 'E') enemy = std::make_unique<Chaser>(entity.x, entity.y);
-                else if (entity.type == 'H') enemy = std::make_unique<Slime>(entity.x, entity.y, 1, 0);
-                else if (entity.type == 'V') enemy = std::make_unique<Slime>(entity.x, entity.y, 0, 1);
+                unique_ptr<Enemy> enemy;
+                if (entity.type == 'E') enemy = make_unique<Chaser>(entity.x, entity.y);
+                else if (entity.type == 'H') enemy = make_unique<Slime>(entity.x, entity.y, 1, 0);
+                else if (entity.type == 'V') enemy = make_unique<Slime>(entity.x, entity.y, 0, 1);
 
                 enemy->setCallback([this]() {
                     Logger::info("Enemy triggered! Player loses.");
                     this->lose();
                 });
-                enemies.push_back(std::move(enemy));
+                enemies.push_back(move(enemy));
             }
         }
 
@@ -75,7 +58,7 @@ bool GameState::loadLevel(const std::string &filename) {
                 if (auto key = dynamic_cast<Key *>(level.get(c, r))) {
                     totalKeys++;
                     key->setCallback([this]() {
-                        Logger::info("Key collected! Total: " + std::to_string(this->collectedKeys + 1) + "/" + std::to_string(this->totalKeys));
+                        Logger::info("Key collected! Total: " + to_string(this->collectedKeys + 1) + "/" + to_string(this->totalKeys));
                         this->collectedKeys++;
                     });
                 }
@@ -87,8 +70,8 @@ bool GameState::loadLevel(const std::string &filename) {
                 }
                 if (auto pickable = dynamic_cast<Pickable *>(level.get(c, r))) {
                     pickable->setCollectedCallback([this, c, r]() {
-                        Logger::info("Object collected at (" + std::to_string(c) + ", " + std::to_string(r) + ")");
-                        this->level.set(c, r, std::make_unique<Empty>());
+                        Logger::info("Object collected at (" + to_string(c) + ", " + to_string(r) + ")");
+                        this->level.set(c, r, make_unique<Empty>());
                     });
                 }
             }
@@ -133,4 +116,4 @@ const Player &GameState::getPlayer() const { return *player; }
 const int GameState::getKeysCollected() const {return collectedKeys;}
 const int GameState::getKeysTotal() const {return totalKeys;}
 const bool GameState::areKeysEnough() const {return collectedKeys == totalKeys;}
-const std::vector<std::unique_ptr<Enemy> > &GameState::getEnemies() const { return enemies; }
+const vector<unique_ptr<Enemy> > &GameState::getEnemies() const { return enemies; }
