@@ -22,6 +22,6 @@ class Header {
 public:
     explicit Header(std::function<std::pair<int, int>()> cb);
     void display();
-    void setWin() { style = HeaderStyle::WIN; display(); }
-    void setLose() { style = HeaderStyle::LOSE; display();}
+    void setWin();
+    void setLose();
 };

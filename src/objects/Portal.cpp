@@ -1,6 +1,8 @@
 #include "Portal.h"
-#include "Key.h"
-#include "../display/Logger.h"
+
+void Portal::setCheckKeysCallback(ConditionCallback callback) {
+    checkKeys = std::make_shared<ConditionCallback>(std::move(callback));
+}
 
 bool Portal::blocksPlayer() const {
     if (checkKeys && *checkKeys) {

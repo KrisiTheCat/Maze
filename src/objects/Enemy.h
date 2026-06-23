@@ -8,6 +8,8 @@ class Level;
 
 class Enemy : public Entity, public Triggerable {
     static int smokedFor;
+protected:
+    Enemy(SpriteID id, int startX, int startY);
 public:
     Enemy(int startX, int startY);
     virtual ~Enemy() = default;

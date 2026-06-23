@@ -65,6 +65,16 @@ void Header::displayKeys() {
     cout << (char)217 << endl;
 }
 
+void Header::setWin() {
+    style = HeaderStyle::WIN;
+    display();
+}
+
+void Header::setLose() {
+    style = HeaderStyle::LOSE;
+    display();
+}
+
 void Header::displayWin() {
     SetConsoleTextAttribute(hConsole, FOREGROUND_GREEN | FOREGROUND_INTENSITY);
     cout << "\nCONGRATULATIONS! YOU ESCAPED THE MAZE!\n";

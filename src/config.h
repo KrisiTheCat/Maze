@@ -34,7 +34,7 @@ static const int VIEW_H = LEVEL_H * SPRITE_ROWS;
 static const int HEADER_HEIGHT = 3;
 static const int HEADER_WIDTH = SPRITE_COLS*LEVEL_W-2;
 
-enum SpriteID {
+enum class SpriteID {
     SP_EMPTY = 0,
     SP_WALL,
     SP_PLAYER,
@@ -46,7 +46,7 @@ enum SpriteID {
     SP_COUNT
 };
 
-enum Command : char {
+enum class Command : char {
     GO_LEFT = 'a',
     GO_RIGHT = 'd',
     GO_UP = 'w',

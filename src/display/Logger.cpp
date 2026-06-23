@@ -9,6 +9,11 @@ short Logger::offset = 120;
 short Logger::currLine = 0;
 HANDLE Logger::hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
 
+Logger& Logger::getInstance() {
+    static Logger instance;
+    return instance;
+}
+
 void Logger::init() {
     CONSOLE_FONT_INFOEX cfi;
     cfi.cbSize = sizeof(cfi);

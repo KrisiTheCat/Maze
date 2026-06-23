@@ -3,7 +3,9 @@
 
 int Enemy::smokedFor = 0;
 
-Enemy::Enemy(int startX, int startY) : Entity(SP_ENEMY, startX, startY) {}
+Enemy::Enemy(SpriteID id, int startX, int startY) : Entity(id, startX, startY) {}
+
+Enemy::Enemy(int startX, int startY) : Entity(SpriteID::SP_ENEMY, startX, startY) {}
 
 void Enemy::smoke(int time) {
     smokedFor += time;

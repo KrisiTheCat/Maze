@@ -22,9 +22,7 @@ void GameState::lose() {
     running = false;
 }
 
-GameState::GameState() : running(true), collectedKeys(0), totalKeys(0) {
-    vector<EntityData> entities;
-}
+GameState::GameState() : running(true), collectedKeys(0), totalKeys(0) {}
 
 bool GameState::loadLevel(const string &filename) {
     vector<EntityData> entities;
@@ -84,20 +82,20 @@ bool GameState::loadLevel(const string &filename) {
 void GameState::tick(const Command cmd) {
     int dx = 0, dy = 0;
     switch (cmd) {
-        case QUIT: running = false;
+        case Command::QUIT: running = false;
             return;
-        case GO_LEFT: dx = -1;
+        case Command::GO_LEFT: dx = -1;
             break;
-        case GO_RIGHT: dx = 1;
+        case Command::GO_RIGHT: dx = 1;
             break;
-        case GO_UP: dy = -1;
+        case Command::GO_UP: dy = -1;
             break;
-        case GO_DOWN: dy = 1;
+        case Command::GO_DOWN: dy = 1;
             break;
         default: throw UnexpectedCommand();
     }
 
-    if (!player->move(dx, dy, level)) return;
+    if (!player->playerMove(dx, dy, level)) return;
 
     if (Enemy::isSmoked()) Enemy::smoke(-1);
 
@@ -113,7 +111,7 @@ bool GameState::isRunning() const { return running; }
 Level &GameState::getLevel() { return level; }
 const Level &GameState::getLevel() const { return level; }
 const Player &GameState::getPlayer() const { return *player; }
-const int GameState::getKeysCollected() const {return collectedKeys;}
-const int GameState::getKeysTotal() const {return totalKeys;}
-const bool GameState::areKeysEnough() const {return collectedKeys == totalKeys;}
+int GameState::getKeysCollected() const { return collectedKeys; }
+int GameState::getKeysTotal() const { return totalKeys; }
+bool GameState::areKeysEnough() const { return collectedKeys == totalKeys; }
 const vector<unique_ptr<Enemy> > &GameState::getEnemies() const { return enemies; }

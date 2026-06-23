@@ -36,8 +36,8 @@ public:
     Level& getLevel();
     const Level& getLevel() const;
     const Player& getPlayer() const;
-    const int getKeysCollected() const;
-    const int getKeysTotal() const;
-    const bool areKeysEnough() const;
+    int getKeysCollected() const;
+    int getKeysTotal() const;
+    bool areKeysEnough() const;
     const std::vector<std::unique_ptr<Enemy>>& getEnemies() const;
 };

@@ -44,8 +44,12 @@ add_executable(untitled
         src/levels/LevelManager.cpp
         src/objects/interfaces/Collidable.h
         src/objects/interfaces/Triggerable.h
+        src/objects/interfaces/Triggerable.cpp
         src/objects/interfaces/Movable.h
         src/objects/interfaces/Pickable.h
+        src/objects/interfaces/Pickable.cpp
+        src/objects/ObjectFactory.h
+        src/objects/ObjectFactory.cpp
         src/GameController.h
         src/exceptions/UnexpectedCommand.h
         src/exceptions/LevelValidationExceptions.h

@@ -6,5 +6,5 @@
 
 class Smoke : public Object, public Pickable, public Triggerable {
 public:
-    Smoke() : Object(SP_SMOKE) {}
+    Smoke() : Object(SpriteID::SP_SMOKE) {}
 };

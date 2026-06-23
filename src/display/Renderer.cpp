@@ -16,7 +16,7 @@ void Renderer::render(const GameState& state) {
     const Player& player = state.getPlayer();
     const auto& enemies = state.getEnemies();
 
-    std::vector<std::vector<Object*>> viewBuffer(LEVEL_H, std::vector<Object*>(LEVEL_W));
+    std::vector<std::vector<const Object*>> viewBuffer(LEVEL_H, std::vector<const Object*>(LEVEL_W));
 
     for (int r = 0; r < LEVEL_H; ++r) {
         for (int c = 0; c < LEVEL_W; ++c) {
@@ -24,7 +24,7 @@ void Renderer::render(const GameState& state) {
         }
     }
 
-    viewBuffer[player.getY()][player.getX()] = const_cast<Player*>(&player);
+    viewBuffer[player.getY()][player.getX()] = &player;
     for (const auto& enemy : enemies) {
         viewBuffer[enemy->getY()][enemy->getX()] = enemy.get();
     }
@@ -32,13 +32,13 @@ void Renderer::render(const GameState& state) {
     for (int r = 0; r < LEVEL_H; ++r) {
         for (int pr = 0; pr < SPRITE_ROWS; ++pr) {
             for (int c = 0; c < LEVEL_W; ++c) {
-                Object* obj = viewBuffer[r][c];
+                const Object* obj = viewBuffer[r][c];
                 if (!obj) continue;
 
                 const Sprite& s = spriteManager.getSprite(obj->getID());
 
                 bool dimmed = false;
-                if (dynamic_cast<Enemy*>(obj) && Enemy::isSmoked()) {
+                if (dynamic_cast<const Enemy*>(obj) && Enemy::isSmoked()) {
                     dimmed = true;
                 }
 

@@ -9,9 +9,9 @@ class Portal : public Object, public Collidable, public Triggerable {
     ConditionPtr checkKeys;
 
 public:
-    Portal() : Object(SP_PORTAL), checkKeys(nullptr) {}
+    Portal() : Object(SpriteID::SP_PORTAL), checkKeys(nullptr) {}
 
-    void setCheckKeysCallback(ConditionCallback callback) {checkKeys = std::make_shared<ConditionCallback>(callback);}
+    void setCheckKeysCallback(ConditionCallback callback);
 
     bool blocksPlayer() const override;
 

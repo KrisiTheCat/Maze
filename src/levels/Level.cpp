@@ -1,6 +1,7 @@
 #include "Level.h"
 #include <fstream>
 #include <string>
+#include "../objects/ObjectFactory.h"
 #include "../objects/Wall.h"
 #include "../objects/Empty.h"
 #include "../objects/Key.h"
@@ -17,13 +18,7 @@ Level::Level() : tiles(LEVEL_H) {
 void Level::init(const char* layout[LEVEL_H]) {
     for (int r = 0; r < LEVEL_H; ++r) {
         for (int c = 0; c < LEVEL_W; ++c) {
-            switch (layout[r][c]) {
-                case '1': tiles[r][c] = std::make_unique<Wall>();   break;
-                case 'K': tiles[r][c] = std::make_unique<Key>();    break;
-                case 'M': tiles[r][c] = std::make_unique<Smoke>();  break;
-                case 'X': tiles[r][c] = std::make_unique<Portal>(); break;
-                default:  tiles[r][c] = std::make_unique<Empty>();  break;
-            }
+            tiles[r][c] = ObjectFactory::create(layout[r][c]);
         }
     }
 }
@@ -40,23 +35,18 @@ bool Level::load(const std::string& filename, std::vector<EntityData>& entities)
         for (int c = 0; c < LEVEL_W; ++c) {
             char ch = line[c];
             switch (ch) {
-                case '1': tiles[r][c] = std::make_unique<Wall>();   break;
-                case 'K': tiles[r][c] = std::make_unique<Key>();    break;
-                case 'M': tiles[r][c] = std::make_unique<Smoke>();  break;
-                case 'X': tiles[r][c] = std::make_unique<Portal>(); break;
                 case 'P':
                 case 'E':
-                    tiles[r][c] = std::make_unique<Empty>();
-                    entities.push_back({ch, c, r});
-                    break;
                 case 'H':
                 case 'V':
-                    tiles[r][c] = std::make_unique<Empty>();
-                    if (tiles[r][c]->getID() == SP_KEY) throw SlimeOnKey(filename); // This check is now redundant but safe
+                    tiles[r][c] = ObjectFactory::create('0');
                     entities.push_back({ch, c, r});
                     break;
-                case '0':  tiles[r][c] = std::make_unique<Empty>();  break;
-                default: throw InvalidCharacter(filename, ch);
+                default:
+                    if (ch != '0' && ch != '1' && ch != 'K' && ch != 'M' && ch != 'X')
+                        throw InvalidCharacter(filename, ch);
+                    tiles[r][c] = ObjectFactory::create(ch);
+                    break;
             }
         }
     }
@@ -128,11 +118,11 @@ bool Level::write(const std::string& filename, const std::vector<EntityData>& en
         for (int c = 0; c < LEVEL_W; ++c) {
             SpriteID id = tiles[r][c]->getID();
             switch (id) {
-                case SP_WALL:   layout[r][c] = '1'; break;
-                case SP_KEY:    layout[r][c] = 'K'; break;
-                case SP_SMOKE:  layout[r][c] = 'M'; break;
-                case SP_PORTAL: layout[r][c] = 'X'; break;
-                default:        layout[r][c] = '0'; break;
+                case SpriteID::SP_WALL:   layout[r][c] = '1'; break;
+                case SpriteID::SP_KEY:    layout[r][c] = 'K'; break;
+                case SpriteID::SP_SMOKE:  layout[r][c] = 'M'; break;
+                case SpriteID::SP_PORTAL: layout[r][c] = 'X'; break;
+                default:                  layout[r][c] = '0'; break;
             }
         }
     }

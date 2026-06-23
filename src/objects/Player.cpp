@@ -4,9 +4,11 @@
 #include "interfaces/Pickable.h"
 #include "interfaces/Triggerable.h"
 
-Player::Player(int startX, int startY) : Entity(SP_PLAYER, startX, startY), smokeScreens(0) {}
+Player::Player(int startX, int startY) : Entity(SpriteID::SP_PLAYER, startX, startY), smokeScreens(0) {}
 
-bool Player::move(int dx, int dy, Level& level) {
+int Player::getSmokeScreens() const { return smokeScreens; }
+
+bool Player::playerMove(int dx, int dy, Level& level) {
     if (!checkMove(dx, dy, level)) return false;
 
     Object* target = level.get(x + dx, y + dy);

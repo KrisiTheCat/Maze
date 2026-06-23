@@ -4,5 +4,5 @@
 
 class Empty : public Object {
 public:
-    Empty() : Object(SP_EMPTY) {}
+    Empty() : Object(SpriteID::SP_EMPTY) {}
 };

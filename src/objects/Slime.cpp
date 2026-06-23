@@ -1,9 +1,8 @@
 #include "Slime.h"
 
 Slime::Slime(int startX, int startY, int dirX, int dirY)
-    : Enemy(startX, startY), directionX(dirX), directionY(dirY)
+    : Enemy(SpriteID::SP_SLIME, startX, startY), directionX(dirX), directionY(dirY)
 {
-    id = SP_SLIME;
 }
 
 void Slime::move(Player* player, const Level& level) {

@@ -5,9 +5,9 @@
 class Level;
 
 class Player : public Entity {
-public:
     int smokeScreens;
-
+public:
     Player(int startX, int startY);
-    bool move(int dx, int dy, Level& level);
+    int getSmokeScreens() const;
+    bool playerMove(int dx, int dy, Level& level);
 };
